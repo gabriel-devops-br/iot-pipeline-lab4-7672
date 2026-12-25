@@ -37,3 +37,16 @@ Projeto educacional de simulação de um pipeline IoT com mensageria, processame
 Device ID: `iot-device-7672`
 
 Projeto desenvolvido para fins educacionais.
+
+## API publicada no Render
+
+- Health: https://iot-pipeline-lab4-7672.onrender.com/health
+- Summary: https://iot-pipeline-lab4-7672.onrender.com/summary
+
+## Validacao final
+
+- 4 eventos recebidos
+- 2 eventos processados
+- 1 evento duplicado ignorado
+- 1 evento invalido isolado na DLQ
+- Teste de reproducibilidade em ambiente isolado concluido
