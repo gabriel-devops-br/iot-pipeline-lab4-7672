@@ -1,0 +1,33 @@
+LAB 4 - PIPELINE IOT - 7672
+
+=== LOGS DE INGESTAO ===
+/home/gabriellll1408/iot-pipeline-lab4-7672/app/producer/producer.py:16: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  connection = pika.BlockingConnection(
+[INGESTION] Evento válido 1 | event_id=sensor-7672-001 | device_id=iot-device-7672
+[INGESTION] Evento duplicado | event_id=sensor-7672-001 | device_id=iot-device-7672
+[INGESTION] Evento válido 2 | event_id=sensor-7672-002 | device_id=iot-device-7672
+[INGESTION] Evento inválido | event_id=sensor-7672-003 | device_id=iot-device-7672
+[INGESTION] Publicação concluída.
+
+=== LOGS DE PROCESSAMENTO ===
+/home/gabriellll1408/iot-pipeline-lab4-7672/app/consumer/consumer.py:24: DeprecationWarning: BlockingConnection is deprecated and will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+  connection = pika.BlockingConnection(
+[DATABASE] Tabelas verificadas com sucesso.
+[CONSUMER] Aguardando eventos IoT...
+[CONSUMER] Evento processado | event_id=sensor-7672-001
+[CONSUMER] Evento duplicado ignorado | event_id=sensor-7672-001
+[CONSUMER] Evento processado | event_id=sensor-7672-002
+[CONSUMER] Evento inválido | event_id=sensor-7672-003 | motivo=Temperatura fora do intervalo permitido
+
+=== EVIDENCIA DA DLQ ===
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages_ready	messages_unacknowledged
+iot.events.7672	0	0
+iot.events.dlq.7672	1	0
+
+=== RESUMO DO TESTE ===
+{"device_id": "iot-device-7672", "total_received": 4, "total_events": 2, "total_processed": 2, "duplicates": 1, "invalid": 1}
+
+=== RESPOSTA JSON DA API PUBLICADA ===
+{"device_id":"iot-device-7672","duplicates":1,"invalid":1,"total_events":2,"total_processed":2,"total_received":4}
